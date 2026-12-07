@@ -37,15 +37,15 @@ export function Footer() {
 
           {/* <p className="text-sm text-muted-foreground text-center">
             {t.footer.apiUsed}{" "}
-            <a 
-                  href="https://api.sansekai.my.id" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 text-primary hover:underline font-semibold"
-                >
-                  SΛNSΞKΛI API
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+            <a
+              href="https://api.sansekai.my.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 text-primary hover:underline font-semibold"
+            >
+              SΛNSΞKΛI API
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </p> */}
 
           {/* Copyright */}
