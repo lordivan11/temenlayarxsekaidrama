@@ -60,11 +60,14 @@ const translations = {
       noDescription: "Tidak ada deskripsi.",
       noSynopsis: "Tidak ada sinopsis.",
       notFoundTitle: "Drama tidak ditemukan",
-      notFoundMessage: "Tidak dapat memuat detail drama. Silakan coba lagi atau kembali ke beranda.",
-      notFoundRetryMessage: "Tidak dapat memuat detail drama. Silakan coba lagi.",
+      notFoundMessage:
+        "Tidak dapat memuat detail drama. Silakan coba lagi atau kembali ke beranda.",
+      notFoundRetryMessage:
+        "Tidak dapat memuat detail drama. Silakan coba lagi.",
       backToHome: "Kembali ke Beranda",
       loadDramaFailed: "Gagal Memuat Drama",
-      serverErrorOrNotFound: "Drama tidak ditemukan atau terjadi kesalahan server.",
+      serverErrorOrNotFound:
+        "Drama tidak ditemukan atau terjadi kesalahan server.",
       dataUnavailable: "Data tidak tersedia.",
       completed: "Tamat",
       finished: "Selesai",
@@ -92,14 +95,16 @@ const translations = {
     },
     donation: {
       badge: "100% Gratis & Tanpa Iklan",
-      title: "Dukung SekaiDrama Terus Aktif!",
-      descriptionPrefix: "Setiap donasi kamu membantu menjaga server tetap ngebut, bebas iklan, dan menambah platform drama baru di",
+      title: "Dukung Teman Layar x SekaiDrama Terus Aktif!",
+      descriptionPrefix:
+        "Setiap donasi kamu membantu menjaga server tetap ngebut, bebas iklan, dan menambah platform drama baru di",
       descriptionSuffix: ".",
       perkAdFree: "Tanpa Iklan",
       perkFast: "Server Cepat",
       perkPlatforms: "Platform Baru",
       chooseMethod: "Pilih Metode Donasi",
-      qrisSupportNote: "Scan via GoPay, OVO, DANA, ShopeePay, atau Mobile Banking",
+      qrisSupportNote:
+        "Scan via GoPay, OVO, DANA, ShopeePay, atau Mobile Banking",
       qrisHint: "Nominal berapa pun sangat berarti untuk kami!",
       saveQris: "Simpan Gambar QRIS",
       walletAddressLabel: "Alamat Wallet USDT",
@@ -149,7 +154,8 @@ const translations = {
       loadSectionFailed: (title: string) => `Failed to Load ${title}`,
       fetchDramaFailed: "Unable to fetch drama data.",
       loadReelShortFailed: "Failed to Load ReelShort",
-      serverFetchError: "An error occurred while fetching data from the server.",
+      serverFetchError:
+        "An error occurred while fetching data from the server.",
       loadRecommendedFailed: "Failed to Load Recommendations",
       loadNetShortFailed: "Failed to Load NetShort",
       netShortConnectError: "Unable to connect to NetShort service.",
@@ -171,7 +177,8 @@ const translations = {
       noDescription: "No description available.",
       noSynopsis: "No synopsis available.",
       notFoundTitle: "Drama not found",
-      notFoundMessage: "Unable to load drama details. Please try again or return home.",
+      notFoundMessage:
+        "Unable to load drama details. Please try again or return home.",
       notFoundRetryMessage: "Unable to load drama details. Please try again.",
       backToHome: "Back to Home",
       loadDramaFailed: "Failed to Load Drama",
@@ -203,8 +210,9 @@ const translations = {
     },
     donation: {
       badge: "100% Free & Ad-Free",
-      title: "Keep SekaiDrama Free & Growing!",
-      descriptionPrefix: "Every contribution helps keep our servers fast, ad-free, and lets us add more drama platforms on",
+      title: "Keep Teman Layar x SekaiDrama Free & Growing!",
+      descriptionPrefix:
+        "Every contribution helps keep our servers fast, ad-free, and lets us add more drama platforms on",
       descriptionSuffix: ".",
       perkAdFree: "Ad-Free",
       perkFast: "Fast Servers",
@@ -218,14 +226,16 @@ const translations = {
       copied: "Address Copied!",
       networkWarning: (network: string) =>
         `Please make sure to select the ${network} network when sending USDT.`,
-      thankYouNote: "Thank you for supporting SekaiDrama!",
+      thankYouNote: "Thank you for supporting Teman Layar x SekaiDrama!",
       closeIn: (seconds: number) => `Close in ${seconds}s`,
       continueWatching: "Continue Watching",
     },
   },
 } as const;
 
-export type Translations = (typeof translations)["id"] | (typeof translations)["en"];
+export type Translations =
+  | (typeof translations)["id"]
+  | (typeof translations)["en"];
 
 export function getTranslations(lang: Language) {
   return translations[lang];

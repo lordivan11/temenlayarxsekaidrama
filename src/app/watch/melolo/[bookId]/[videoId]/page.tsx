@@ -5,9 +5,20 @@ import { useParams, useRouter } from "next/navigation";
 import { useMeloloDetail, useMeloloStream } from "@/hooks/useMelolo";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getTranslations } from "@/lib/i18n";
-import { ChevronLeft, ChevronRight, Loader2, List, AlertCircle, Settings } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  List,
+  AlertCircle,
+  Settings,
+} from "lucide-react";
 import Link from "next/link";
-import { getWatchSession, updateWatchSession, createWatchToken } from "@/lib/watch-session";
+import {
+  getWatchSession,
+  updateWatchSession,
+  createWatchToken,
+} from "@/lib/watch-session";
 import { SafeRouteTrigger } from "@/components/ProtectedElements";
 import {
   DropdownMenu,
@@ -28,8 +39,12 @@ export default function MeloloWatchPage() {
   const t = getTranslations(displayLanguage);
   const [showEpisodeList, setShowEpisodeList] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [selectedQuality, setSelectedQuality] = useState<VideoQuality | null>(null);
-  const [userSelectedQualityName, setUserSelectedQualityName] = useState<string | null>(null);
+  const [selectedQuality, setSelectedQuality] = useState<VideoQuality | null>(
+    null,
+  );
+  const [userSelectedQualityName, setUserSelectedQualityName] = useState<
+    string | null
+  >(null);
 
   // Initialize or retrieve watch session token
   const [currentToken, setCurrentToken] = useState(() => {
@@ -51,7 +66,9 @@ export default function MeloloWatchPage() {
   });
 
   // Fetch drama detail
-  const { data: detailData, isLoading: detailLoading } = useMeloloDetail(params.bookId || "");
+  const { data: detailData, isLoading: detailLoading } = useMeloloDetail(
+    params.bookId || "",
+  );
 
   const rawData = detailData?.data;
   const bookInfo = rawData?.book_info;
@@ -61,16 +78,23 @@ export default function MeloloWatchPage() {
   const dramaTitle = bookInfo?.book_name || videoData?.series_title || "";
   const dramaCover = bookInfo?.thumb_url || videoData?.series_cover || "";
   const dramaIntro = bookInfo?.abstract || videoData?.series_intro || "";
-  const totalEpisodes = Number(bookInfo?.episode_cnt || videoData?.episode_cnt || videoList.length || 0);
+  const totalEpisodes = Number(
+    bookInfo?.episode_cnt || videoData?.episode_cnt || videoList.length || 0,
+  );
 
-  const drama = (bookInfo || videoData || dramaTitle) ? {
-    series_id_str: String(bookInfo?.book_id || videoData?.series_id_str || params.bookId),
-    series_title: dramaTitle,
-    series_cover: dramaCover,
-    series_intro: dramaIntro,
-    episode_cnt: totalEpisodes,
-    video_list: videoList,
-  } : null;
+  const drama =
+    bookInfo || videoData || dramaTitle
+      ? {
+          series_id_str: String(
+            bookInfo?.book_id || videoData?.series_id_str || params.bookId,
+          ),
+          series_title: dramaTitle,
+          series_cover: dramaCover,
+          series_intro: dramaIntro,
+          episode_cnt: totalEpisodes,
+          video_list: videoList,
+        }
+      : null;
 
   // Sync initial episode index once on mount if session had a specific videoId
   const initialSyncedRef = useRef(false);
@@ -78,7 +102,9 @@ export default function MeloloWatchPage() {
     if (!initialSyncedRef.current && videoList.length > 0) {
       initialSyncedRef.current = true;
       if (session?.episodeId) {
-        const idx = videoList.findIndex((v) => String(v.vid) === String(session.episodeId));
+        const idx = videoList.findIndex(
+          (v) => String(v.vid) === String(session.episodeId),
+        );
         if (idx !== -1) {
           setCurrentEpisodeIndex(idx);
         }
@@ -88,12 +114,18 @@ export default function MeloloWatchPage() {
 
   // Determine active video ID based on current index
   const currentVideo = videoList[currentEpisodeIndex] || null;
-  const currentVideoId = currentVideo?.vid 
-    ? String(currentVideo.vid) 
-    : (session?.episodeId && session.episodeId !== params.bookId ? session.episodeId : "");
+  const currentVideoId = currentVideo?.vid
+    ? String(currentVideo.vid)
+    : session?.episodeId && session.episodeId !== params.bookId
+      ? session.episodeId
+      : "";
 
   // Fetch stream for current episode
-  const { data: streamData, isLoading: streamLoading, isFetching: streamFetching } = useMeloloStream(currentVideoId);
+  const {
+    data: streamData,
+    isLoading: streamLoading,
+    isFetching: streamFetching,
+  } = useMeloloStream(currentVideoId);
 
   const rawVideoModel = streamData?.data?.video_model;
 
@@ -102,23 +134,35 @@ export default function MeloloWatchPage() {
     const fixProtocol = (urlStr?: string) => {
       if (!urlStr) return "";
       if (urlStr.startsWith("http://api.sansekai.my.id")) {
-        return urlStr.replace("http://api.sansekai.my.id", "https://api.sansekai.my.id");
+        return urlStr.replace(
+          "http://api.sansekai.my.id",
+          "https://api.sansekai.my.id",
+        );
       }
       return urlStr;
     };
 
     if (!streamData) return [];
     // Ensure streamData matches currentVideoId if streamData has videoId
-    if (streamData.videoId && currentVideoId && String(streamData.videoId) !== String(currentVideoId)) {
+    if (
+      streamData.videoId &&
+      currentVideoId &&
+      String(streamData.videoId) !== String(currentVideoId)
+    ) {
       return [];
     }
 
     const availableQualities: VideoQuality[] = [];
 
     // 1. Direct qualities array from streamData
-    if (Array.isArray(streamData.qualities) && streamData.qualities.length > 0) {
+    if (
+      Array.isArray(streamData.qualities) &&
+      streamData.qualities.length > 0
+    ) {
       streamData.qualities.forEach((q: any) => {
-        const streamUrl = fixProtocol(q.streamUrl || q.url || q.main_url || q.backupUrl);
+        const streamUrl = fixProtocol(
+          q.streamUrl || q.url || q.main_url || q.backupUrl,
+        );
         if (streamUrl) {
           availableQualities.push({
             name: q.definition || q.quality || "Default",
@@ -129,9 +173,14 @@ export default function MeloloWatchPage() {
     }
 
     // 2. Direct qualities inside streamData.data
-    if (availableQualities.length === 0 && Array.isArray(streamData.data?.qualities)) {
+    if (
+      availableQualities.length === 0 &&
+      Array.isArray(streamData.data?.qualities)
+    ) {
       streamData.data.qualities.forEach((q: any) => {
-        const streamUrl = fixProtocol(q.streamUrl || q.url || q.main_url || q.backupUrl);
+        const streamUrl = fixProtocol(
+          q.streamUrl || q.url || q.main_url || q.backupUrl,
+        );
         if (streamUrl) {
           availableQualities.push({
             name: q.definition || q.quality || "Default",
@@ -142,8 +191,13 @@ export default function MeloloWatchPage() {
     }
 
     // 3. Top-level streamUrl / url in streamData
-    if (availableQualities.length === 0 && (streamData.streamUrl || streamData.url || streamData.main_url)) {
-      const mainUrl = fixProtocol(streamData.streamUrl || streamData.url || streamData.main_url);
+    if (
+      availableQualities.length === 0 &&
+      (streamData.streamUrl || streamData.url || streamData.main_url)
+    ) {
+      const mainUrl = fixProtocol(
+        streamData.streamUrl || streamData.url || streamData.main_url,
+      );
       if (mainUrl) {
         availableQualities.push({
           name: streamData.definition || "Default",
@@ -157,7 +211,10 @@ export default function MeloloWatchPage() {
       try {
         let parsedModel = null;
         if (rawVideoModel) {
-          parsedModel = typeof rawVideoModel === "string" ? JSON.parse(rawVideoModel) : rawVideoModel;
+          parsedModel =
+            typeof rawVideoModel === "string"
+              ? JSON.parse(rawVideoModel)
+              : rawVideoModel;
         }
         const videoListObj = parsedModel?.video_list;
 
@@ -170,15 +227,19 @@ export default function MeloloWatchPage() {
             video_5: "720p",
           };
 
-          Object.entries(videoListObj).forEach(([key, value]: [string, any]) => {
-            const finalUrl = fixProtocol(value?.main_url_decoded || value?.main_url);
-            if (finalUrl) {
-              availableQualities.push({
-                name: value?.definition || qualityMap[key] || key,
-                url: finalUrl,
-              });
-            }
-          });
+          Object.entries(videoListObj).forEach(
+            ([key, value]: [string, any]) => {
+              const finalUrl = fixProtocol(
+                value?.main_url_decoded || value?.main_url,
+              );
+              if (finalUrl) {
+                availableQualities.push({
+                  name: value?.definition || qualityMap[key] || key,
+                  url: finalUrl,
+                });
+              }
+            },
+          );
         }
 
         if (availableQualities.length === 0 && streamData?.data?.main_url) {
@@ -194,7 +255,8 @@ export default function MeloloWatchPage() {
 
     // Sort qualities from highest to lowest resolution for display in dropdown menu
     availableQualities.sort((a, b) => {
-      const parseRes = (name: string) => parseInt(name.replace(/[^0-9]/g, "")) || 0;
+      const parseRes = (name: string) =>
+        parseInt(name.replace(/[^0-9]/g, "")) || 0;
       return parseRes(b.name) - parseRes(a.name);
     });
 
@@ -207,7 +269,8 @@ export default function MeloloWatchPage() {
       let nextQuality: VideoQuality | null = null;
 
       if (userSelectedQualityName) {
-        nextQuality = qualities.find((q) => q.name === userSelectedQualityName) || null;
+        nextQuality =
+          qualities.find((q) => q.name === userSelectedQualityName) || null;
       }
 
       if (!nextQuality) {
@@ -221,7 +284,10 @@ export default function MeloloWatchPage() {
           qualities[0];
       }
 
-      if (nextQuality && (!selectedQuality || nextQuality.url !== selectedQuality.url)) {
+      if (
+        nextQuality &&
+        (!selectedQuality || nextQuality.url !== selectedQuality.url)
+      ) {
         setSelectedQuality(nextQuality);
       }
     }
@@ -248,36 +314,43 @@ export default function MeloloWatchPage() {
   const isAdvancingRef = useRef(false);
 
   // Handle episode change
-  const handleEpisodeChange = useCallback((index: number) => {
-    if (index < 0) return;
-    if (videoList.length > 0 && index >= videoList.length) return;
+  const handleEpisodeChange = useCallback(
+    (index: number) => {
+      if (index < 0) return;
+      if (videoList.length > 0 && index >= videoList.length) return;
 
-    // Lock auto-advance immediately so duplicate events cannot trigger during transition
-    isAdvancingRef.current = true;
+      // Lock auto-advance immediately so duplicate events cannot trigger during transition
+      isAdvancingRef.current = true;
 
-    // Pause video and reset time so previous episode's ended state is cleared
-    const video = videoRef.current;
-    if (video) {
-      video.pause();
-      try {
-        video.currentTime = 0;
-      } catch {}
-    }
+      // Pause video and reset time so previous episode's ended state is cleared
+      const video = videoRef.current;
+      if (video) {
+        video.pause();
+        try {
+          video.currentTime = 0;
+        } catch {}
+      }
 
-    lastLoadedSrcRef.current = "";
-    setShowEpisodeList(false);
-    setCurrentEpisodeIndex(index);
-    setSelectedQuality(null); // Clear selected quality to allow new episode quality to load
+      lastLoadedSrcRef.current = "";
+      setShowEpisodeList(false);
+      setCurrentEpisodeIndex(index);
+      setSelectedQuality(null); // Clear selected quality to allow new episode quality to load
 
-    const nextVid = videoList[index]?.vid;
-    const newToken = updateWatchSession(currentToken, {
-      episodeId: nextVid ? String(nextVid) : undefined,
-      episodeIndex: index,
-    });
-    setCurrentToken(newToken);
+      const nextVid = videoList[index]?.vid;
+      const newToken = updateWatchSession(currentToken, {
+        episodeId: nextVid ? String(nextVid) : undefined,
+        episodeIndex: index,
+      });
+      setCurrentToken(newToken);
 
-    window.history.replaceState(null, "", `/watch/melolo/${params.bookId}/${newToken}`);
-  }, [currentToken, params.bookId, videoList]);
+      window.history.replaceState(
+        null,
+        "",
+        `/watch/melolo/${params.bookId}/${newToken}`,
+      );
+    },
+    [currentToken, params.bookId, videoList],
+  );
 
   // Auto-next on video ended (like ShortMax, strictly advances 1 episode)
   const handleVideoEnded = useCallback(() => {
@@ -309,8 +382,13 @@ export default function MeloloWatchPage() {
     return (
       <main className="fixed inset-0 bg-black flex flex-col items-center justify-center p-4">
         <AlertCircle className="w-12 h-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold text-white mb-4">{t.watch.videoNotFound}</h2>
-        <button onClick={() => router.back()} className="text-primary hover:underline">
+        <h2 className="text-2xl font-bold text-white mb-4">
+          {t.watch.videoNotFound}
+        </h2>
+        <button
+          onClick={() => router.back()}
+          className="text-primary hover:underline"
+        >
           {t.watch.back}
         </button>
       </main>
@@ -328,7 +406,9 @@ export default function MeloloWatchPage() {
             className="flex items-center gap-2 text-white/90 hover:text-white transition-colors p-2 -ml-2 rounded-full hover:bg-white/10"
           >
             <ChevronLeft className="w-6 h-6" />
-            <span className="text-primary font-bold hidden sm:inline shadow-black drop-shadow-md">SekaiDrama</span>
+            <span className="text-primary font-bold hidden sm:inline shadow-black drop-shadow-md">
+              Teman Layar x SekaiDrama
+            </span>
           </SafeRouteTrigger>
 
           <div className="text-center flex-1 px-4 min-w-0">
@@ -346,10 +426,15 @@ export default function MeloloWatchPage() {
               <DropdownMenuTrigger asChild>
                 <button className="p-2 text-white/90 hover:text-white transition-colors rounded-full hover:bg-white/10 flex items-center gap-1">
                   <Settings className="w-6 h-6 drop-shadow-md" />
-                  <span className="text-xs font-bold drop-shadow-md hidden sm:inline">{selectedQuality?.name || "..."}</span>
+                  <span className="text-xs font-bold drop-shadow-md hidden sm:inline">
+                    {selectedQuality?.name || "..."}
+                  </span>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-black/90 border-white/10 text-white">
+              <DropdownMenuContent
+                align="end"
+                className="bg-black/90 border-white/10 text-white"
+              >
                 {qualities.map((q) => (
                   <DropdownMenuItem
                     key={q.name}
@@ -390,7 +475,10 @@ export default function MeloloWatchPage() {
             autoPlay
             playsInline
             crossOrigin="anonymous"
-            {...({ disableRemotePlayback: true, referrerPolicy: "no-referrer" } as any)}
+            {...({
+              disableRemotePlayback: true,
+              referrerPolicy: "no-referrer",
+            } as any)}
             onEnded={handleVideoEnded}
             onPlaying={() => {
               isAdvancingRef.current = false;
@@ -399,14 +487,20 @@ export default function MeloloWatchPage() {
           />
 
           {/* Fallback if no quality available after loading */}
-          {!selectedQuality && !streamLoading && !streamFetching && !detailLoading && (
-            <div className="absolute inset-0 flex items-center justify-center text-white/50 bg-black">
-              Video unavailable
-            </div>
-          )}
+          {!selectedQuality &&
+            !streamLoading &&
+            !streamFetching &&
+            !detailLoading && (
+              <div className="absolute inset-0 flex items-center justify-center text-white/50 bg-black">
+                Video unavailable
+              </div>
+            )}
 
           {/* Loading Overlay */}
-          {(streamLoading || streamFetching || detailLoading || !selectedQuality) && (
+          {(streamLoading ||
+            streamFetching ||
+            detailLoading ||
+            !selectedQuality) && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 z-30 pointer-events-none">
               <Loader2 className="w-12 h-12 animate-spin text-primary drop-shadow-md" />
             </div>
@@ -421,7 +515,10 @@ export default function MeloloWatchPage() {
             }`}
           >
             <button
-              onClick={() => currentEpisodeIndex > 0 && handleEpisodeChange(currentEpisodeIndex - 1)}
+              onClick={() =>
+                currentEpisodeIndex > 0 &&
+                handleEpisodeChange(currentEpisodeIndex - 1)
+              }
               disabled={currentEpisodeIndex <= 0}
               className="p-1.5 md:p-2 rounded-full text-white disabled:opacity-30 hover:bg-white/10 transition-colors"
             >
@@ -433,7 +530,10 @@ export default function MeloloWatchPage() {
             </span>
 
             <button
-              onClick={() => currentEpisodeIndex < totalEpisodes - 1 && handleEpisodeChange(currentEpisodeIndex + 1)}
+              onClick={() =>
+                currentEpisodeIndex < totalEpisodes - 1 &&
+                handleEpisodeChange(currentEpisodeIndex + 1)
+              }
               disabled={currentEpisodeIndex >= totalEpisodes - 1}
               className="p-1.5 md:p-2 rounded-full text-white disabled:opacity-30 hover:bg-white/10 transition-colors"
             >

@@ -4,7 +4,14 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useReelShortDetail, useReelShortWatch } from "@/hooks/useReelShort";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getTranslations } from "@/lib/i18n";
-import { ChevronLeft, ChevronRight, Loader2, AlertCircle, List, Settings } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  AlertCircle,
+  List,
+  Settings,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter, useParams, useSearchParams } from "next/navigation";
 import Hls from "hls.js";
@@ -24,7 +31,7 @@ export default function ReelShortWatchPage() {
   const router = useRouter();
   const { displayLanguage } = useLanguage();
   const t = getTranslations(displayLanguage);
-  
+
   const [currentEpisode, setCurrentEpisode] = useState(1);
   const [currentToken, setCurrentToken] = useState("");
   const [showEpisodeList, setShowEpisodeList] = useState(false);
@@ -39,13 +46,13 @@ export default function ReelShortWatchPage() {
       router.replace(`/detail/reelshort/${bookId}`);
       return;
     }
-    
+
     const session = getWatchSession(token);
     if (!session || session.episodeNumber === undefined) {
       router.replace(`/detail/reelshort/${bookId}`);
       return;
     }
-    
+
     setCurrentToken(token);
     setCurrentEpisode(session.episodeNumber);
   }, [searchParams, bookId, router]);
@@ -54,41 +61,47 @@ export default function ReelShortWatchPage() {
   const { data: detailData } = useReelShortDetail(bookId || "");
 
   // Fetch episode video
-  const { data: episodeData, isLoading, error } = useReelShortWatch(bookId || "", currentEpisode);
+  const {
+    data: episodeData,
+    isLoading,
+    error,
+  } = useReelShortWatch(bookId || "", currentEpisode);
 
   // Get available quality options
   const qualityOptions = useMemo(() => {
     if (!episodeData?.videoList) return [];
-    
-    return episodeData.videoList.map((video, index) => {
-      // quality=0 with H265 means 1080p
-      let qualityLabel = "";
-      if (video.quality === 0) {
-        qualityLabel = `1080p (${video.encode})`;
-      } else {
-        qualityLabel = `${video.quality}p (${video.encode})`;
-      }
-      
-      return {
-        id: `${video.encode}-${video.quality}-${index}`,
-        label: qualityLabel,
-        quality: video.quality === 0 ? 1080 : video.quality,
-        video,
-      };
-    }).sort((a, b) => b.quality - a.quality); // Sort by quality descending
+
+    return episodeData.videoList
+      .map((video, index) => {
+        // quality=0 with H265 means 1080p
+        let qualityLabel = "";
+        if (video.quality === 0) {
+          qualityLabel = `1080p (${video.encode})`;
+        } else {
+          qualityLabel = `${video.quality}p (${video.encode})`;
+        }
+
+        return {
+          id: `${video.encode}-${video.quality}-${index}`,
+          label: qualityLabel,
+          quality: video.quality === 0 ? 1080 : video.quality,
+          video,
+        };
+      })
+      .sort((a, b) => b.quality - a.quality); // Sort by quality descending
   }, [episodeData]);
 
   // Get current video URL based on selected quality
   const getCurrentVideoUrl = useCallback(() => {
     if (!episodeData?.videoList?.length) return null;
-    
+
     if (selectedQuality === "auto" || !qualityOptions.length) {
       // Default: prefer H264 for compatibility
-      const h264Video = episodeData.videoList.find(v => v.encode === "H264");
+      const h264Video = episodeData.videoList.find((v) => v.encode === "H264");
       return h264Video || episodeData.videoList[0];
     }
-    
-    const selected = qualityOptions.find(q => q.id === selectedQuality);
+
+    const selected = qualityOptions.find((q) => q.id === selectedQuality);
     return selected?.video || episodeData.videoList[0];
   }, [episodeData, selectedQuality, qualityOptions]);
 
@@ -102,7 +115,7 @@ export default function ReelShortWatchPage() {
       if (hlsRef.current) {
         hlsRef.current.destroy();
       }
-      
+
       const hls = new Hls();
       hlsRef.current = hls;
       hls.loadSource(videoUrl);
@@ -137,9 +150,15 @@ export default function ReelShortWatchPage() {
     if (currentEpisode < totalEpisodes && currentToken) {
       const nextEp = currentEpisode + 1;
       setCurrentEpisode(nextEp);
-      const newToken = updateWatchSession(currentToken, { episodeNumber: nextEp });
+      const newToken = updateWatchSession(currentToken, {
+        episodeNumber: nextEp,
+      });
       setCurrentToken(newToken);
-      window.history.replaceState(null, '', `/watch/reelshort/${bookId}?t=${newToken}`);
+      window.history.replaceState(
+        null,
+        "",
+        `/watch/reelshort/${bookId}?t=${newToken}`,
+      );
     }
   }, [currentEpisode, detailData?.totalEpisodes, bookId, currentToken]);
 
@@ -148,7 +167,9 @@ export default function ReelShortWatchPage() {
     setCurrentEpisode(ep);
     const newToken = updateWatchSession(currentToken, { episodeNumber: ep });
     setCurrentToken(newToken);
-    router.replace(`/watch/reelshort/${bookId}?t=${newToken}`, { scroll: false });
+    router.replace(`/watch/reelshort/${bookId}?t=${newToken}`, {
+      scroll: false,
+    });
     setShowEpisodeList(false);
   };
 
@@ -168,14 +189,18 @@ export default function ReelShortWatchPage() {
             className="flex items-center gap-2 text-white/90 hover:text-white transition-colors p-2 -ml-2 rounded-full hover:bg-white/10"
           >
             <ChevronLeft className="w-6 h-6" />
-            <span className="text-primary font-bold hidden sm:inline shadow-black drop-shadow-md">SekaiDrama</span>
+            <span className="text-primary font-bold hidden sm:inline shadow-black drop-shadow-md">
+              Teman Layar x SekaiDrama
+            </span>
           </SafeRouteTrigger>
-          
+
           <div className="text-center flex-1 px-4 min-w-0">
             <h1 className="text-white font-medium truncate text-sm sm:text-base drop-shadow-md">
               {detailData?.title || "Loading..."}
             </h1>
-            <p className="text-white/80 text-xs drop-shadow-md">Episode {currentEpisode}</p>
+            <p className="text-white/80 text-xs drop-shadow-md">
+              Episode {currentEpisode}
+            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -189,7 +214,11 @@ export default function ReelShortWatchPage() {
               <DropdownMenuContent align="end" className="z-[100]">
                 <DropdownMenuItem
                   onClick={() => setSelectedQuality("auto")}
-                  className={selectedQuality === "auto" ? "text-primary font-semibold" : ""}
+                  className={
+                    selectedQuality === "auto"
+                      ? "text-primary font-semibold"
+                      : ""
+                  }
                 >
                   Auto (H264)
                 </DropdownMenuItem>
@@ -197,7 +226,11 @@ export default function ReelShortWatchPage() {
                   <DropdownMenuItem
                     key={option.id}
                     onClick={() => setSelectedQuality(option.id)}
-                    className={selectedQuality === option.id ? "text-primary font-semibold" : ""}
+                    className={
+                      selectedQuality === option.id
+                        ? "text-primary font-semibold"
+                        : ""
+                    }
                   >
                     {option.label}
                   </DropdownMenuItem>
@@ -218,85 +251,92 @@ export default function ReelShortWatchPage() {
 
       {/* Main Video Area */}
       <div className="flex-1 w-full h-full relative bg-black flex flex-col items-center justify-center">
-         {/* Video Element Wrapper */}
-         <div className="relative w-full h-full flex items-center justify-center">
-            {isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center z-20">
-                <Loader2 className="w-10 h-10 text-primary animate-spin" />
-              </div>
-            )}
-
-            {error && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 z-20">
-                <AlertCircle className="w-10 h-10 text-destructive mb-4" />
-                <p className="text-white mb-4">{t.watch.loadVideoFailed}</p>
-                <button
-                  onClick={() => router.refresh()}
-                  className="px-4 py-2 bg-primary text-white rounded-lg text-sm"
-                >
-                  {t.watch.tryAgain}
-                </button>
-              </div>
-            )}
-
-            {episodeData?.isLocked && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm text-center p-4 z-20">
-                <AlertCircle className="w-12 h-12 text-yellow-500 mb-4" />
-                <p className="text-white text-lg font-medium mb-4">{t.watch.episodeLockedInline}</p>
-                <SafeRouteTrigger
-                  to={`/detail/reelshort/${bookId}`}
-                  className="px-6 py-2 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors"
-                >
-                  {t.watch.backToDetail}
-                </SafeRouteTrigger>
-              </div>
-            )}
-
-            {/* Video Player */}
-            <video
-              ref={videoRef}
-              className="w-full h-full object-contain max-h-[100dvh]"
-              controls
-              controlsList="nodownload noremoteplayback"
-              disablePictureInPicture
-              onContextMenu={(e) => e.preventDefault()}
-              playsInline
-              autoPlay
-              onEnded={handleVideoEnded}
-            />
-         </div>
-
-         {/* Navigation Controls Overlay - Bottom */}
-         {/* Adjusted to bottom-20 on mobile per user feedback. */}
-         <div className="absolute bottom-20 md:bottom-12 left-0 right-0 z-40 pointer-events-none flex justify-center pb-safe-area-bottom">
-            <div className="flex items-center gap-2 md:gap-6 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 md:px-6 md:py-3 rounded-full border border-white/10 shadow-lg transition-all scale-90 md:scale-100 origin-bottom">
-                <button
-                  onClick={() => currentEpisode > 1 && goToEpisode(currentEpisode - 1)}
-                  disabled={currentEpisode <= 1}
-                  className="p-1.5 md:p-2 rounded-full text-white disabled:opacity-30 hover:bg-white/10 transition-colors"
-                >
-                  <ChevronLeft className="w-4 h-4 md:w-6 md:h-6" />
-                </button>
-                
-                <span className="text-white font-medium text-xs md:text-sm tabular-nums min-w-[60px] md:min-w-[80px] text-center">
-                  Ep {currentEpisode} / {totalEpisodes}
-                </span>
-
-                <button
-                  onClick={() => currentEpisode < totalEpisodes && goToEpisode(currentEpisode + 1)}
-                  disabled={currentEpisode >= totalEpisodes}
-                  className="p-1.5 md:p-2 rounded-full text-white disabled:opacity-30 hover:bg-white/10 transition-colors"
-                >
-                  <ChevronRight className="w-4 h-4 md:w-6 md:h-6" />
-                </button>
+        {/* Video Element Wrapper */}
+        <div className="relative w-full h-full flex items-center justify-center">
+          {isLoading && (
+            <div className="absolute inset-0 flex items-center justify-center z-20">
+              <Loader2 className="w-10 h-10 text-primary animate-spin" />
             </div>
-         </div>
+          )}
+
+          {error && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 z-20">
+              <AlertCircle className="w-10 h-10 text-destructive mb-4" />
+              <p className="text-white mb-4">{t.watch.loadVideoFailed}</p>
+              <button
+                onClick={() => router.refresh()}
+                className="px-4 py-2 bg-primary text-white rounded-lg text-sm"
+              >
+                {t.watch.tryAgain}
+              </button>
+            </div>
+          )}
+
+          {episodeData?.isLocked && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm text-center p-4 z-20">
+              <AlertCircle className="w-12 h-12 text-yellow-500 mb-4" />
+              <p className="text-white text-lg font-medium mb-4">
+                {t.watch.episodeLockedInline}
+              </p>
+              <SafeRouteTrigger
+                to={`/detail/reelshort/${bookId}`}
+                className="px-6 py-2 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors"
+              >
+                {t.watch.backToDetail}
+              </SafeRouteTrigger>
+            </div>
+          )}
+
+          {/* Video Player */}
+          <video
+            ref={videoRef}
+            className="w-full h-full object-contain max-h-[100dvh]"
+            controls
+            controlsList="nodownload noremoteplayback"
+            disablePictureInPicture
+            onContextMenu={(e) => e.preventDefault()}
+            playsInline
+            autoPlay
+            onEnded={handleVideoEnded}
+          />
+        </div>
+
+        {/* Navigation Controls Overlay - Bottom */}
+        {/* Adjusted to bottom-20 on mobile per user feedback. */}
+        <div className="absolute bottom-20 md:bottom-12 left-0 right-0 z-40 pointer-events-none flex justify-center pb-safe-area-bottom">
+          <div className="flex items-center gap-2 md:gap-6 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 md:px-6 md:py-3 rounded-full border border-white/10 shadow-lg transition-all scale-90 md:scale-100 origin-bottom">
+            <button
+              onClick={() =>
+                currentEpisode > 1 && goToEpisode(currentEpisode - 1)
+              }
+              disabled={currentEpisode <= 1}
+              className="p-1.5 md:p-2 rounded-full text-white disabled:opacity-30 hover:bg-white/10 transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4 md:w-6 md:h-6" />
+            </button>
+
+            <span className="text-white font-medium text-xs md:text-sm tabular-nums min-w-[60px] md:min-w-[80px] text-center">
+              Ep {currentEpisode} / {totalEpisodes}
+            </span>
+
+            <button
+              onClick={() =>
+                currentEpisode < totalEpisodes &&
+                goToEpisode(currentEpisode + 1)
+              }
+              disabled={currentEpisode >= totalEpisodes}
+              className="p-1.5 md:p-2 rounded-full text-white disabled:opacity-30 hover:bg-white/10 transition-colors"
+            >
+              <ChevronRight className="w-4 h-4 md:w-6 md:h-6" />
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Episode List Sidebar */}
       {showEpisodeList && (
         <>
-          <div 
+          <div
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60]"
             onClick={() => setShowEpisodeList(false)}
           />
@@ -316,21 +356,24 @@ export default function ReelShortWatchPage() {
               </button>
             </div>
             <div className="p-3 grid grid-cols-5 gap-2">
-              {Array.from({ length: totalEpisodes }, (_, i) => i + 1).map((ep) => (
-                <button
-                  key={ep}
-                  onClick={() => goToEpisode(ep)}
-                  className={`
+              {Array.from({ length: totalEpisodes }, (_, i) => i + 1).map(
+                (ep) => (
+                  <button
+                    key={ep}
+                    onClick={() => goToEpisode(ep)}
+                    className={`
                     aspect-square flex items-center justify-center rounded-lg text-sm font-medium transition-all
-                    ${ep === currentEpisode 
-                      ? "bg-primary text-white shadow-lg shadow-primary/20" 
-                      : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
+                    ${
+                      ep === currentEpisode
+                        ? "bg-primary text-white shadow-lg shadow-primary/20"
+                        : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
                     }
                   `}
-                >
-                  {ep}
-                </button>
-              ))}
+                  >
+                    {ep}
+                  </button>
+                ),
+              )}
             </div>
           </div>
         </>

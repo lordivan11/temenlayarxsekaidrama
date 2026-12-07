@@ -2,7 +2,18 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Check, Copy, Download, Heart, QrCode, ShieldCheck, Sparkles, Tv, Wallet, Zap } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Download,
+  Heart,
+  QrCode,
+  ShieldCheck,
+  Sparkles,
+  Tv,
+  Wallet,
+  Zap,
+} from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getTranslations } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -52,7 +63,7 @@ export default function QrisDonationPopup() {
   const [isVisible, setIsVisible] = useState(false);
   const [countdown, setCountdown] = useState(30);
   const [selectedOption, setSelectedOption] = useState<DonationOptionId>(() =>
-    language === "en" ? "bep20" : "qris"
+    language === "en" ? "bep20" : "qris",
   );
   const [hasUserSelectedTab, setHasUserSelectedTab] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -132,7 +143,9 @@ export default function QrisDonationPopup() {
 
             <p className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed">
               {t.donation.descriptionPrefix}{" "}
-              <span className="font-semibold text-white">SekaiDrama</span>
+              <span className="font-semibold text-white">
+                Teman Layar x SekaiDrama
+              </span>
               {t.donation.descriptionSuffix}
             </p>
 
@@ -174,7 +187,7 @@ export default function QrisDonationPopup() {
                       "flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all duration-200",
                       isActive
                         ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white border-transparent shadow-lg shadow-purple-500/25 scale-[1.01]"
-                        : "bg-zinc-800/80 text-zinc-300 border-white/10 hover:bg-zinc-800 hover:text-white"
+                        : "bg-zinc-800/80 text-zinc-300 border-white/10 hover:bg-zinc-800 hover:text-white",
                     )}
                   >
                     {tab.id === "qris" ? (
@@ -217,7 +230,7 @@ export default function QrisDonationPopup() {
 
               <a
                 href="/qris.jpg"
-                download="SekaiDrama-QRIS.jpg"
+                download="Teman Layar x SekaiDrama-QRIS.jpg"
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-medium text-zinc-200 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -263,7 +276,7 @@ export default function QrisDonationPopup() {
                   "w-full py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all border",
                   copiedId === activeCrypto.id
                     ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                    : "bg-white/10 hover:bg-white/15 text-white border-white/15"
+                    : "bg-white/10 hover:bg-white/15 text-white border-white/15",
                 )}
               >
                 {copiedId === activeCrypto.id ? (
@@ -281,7 +294,9 @@ export default function QrisDonationPopup() {
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-400 text-center leading-snug">
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                <span>{t.donation.networkWarning(activeCrypto.networkName)}</span>
+                <span>
+                  {t.donation.networkWarning(activeCrypto.networkName)}
+                </span>
               </div>
             </div>
           ) : null}
@@ -295,7 +310,7 @@ export default function QrisDonationPopup() {
                 "w-full py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2",
                 countdown > 0
                   ? "bg-zinc-800 text-zinc-400 cursor-not-allowed border border-white/5"
-                  : "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:brightness-110 text-white shadow-lg shadow-purple-500/30 hover:-translate-y-0.5"
+                  : "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:brightness-110 text-white shadow-lg shadow-purple-500/30 hover:-translate-y-0.5",
               )}
             >
               {countdown > 0 ? (

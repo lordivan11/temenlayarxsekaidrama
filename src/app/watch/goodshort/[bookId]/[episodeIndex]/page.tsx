@@ -5,7 +5,14 @@ import { useParams, useRouter } from "next/navigation";
 import { useGoodShortEpisodes } from "@/hooks/useGoodShort";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getTranslations } from "@/lib/i18n";
-import { ChevronLeft, ChevronRight, Loader2, List, AlertCircle, Settings } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  List,
+  AlertCircle,
+  Settings,
+} from "lucide-react";
 import Link from "next/link";
 import Hls from "hls.js";
 import {
@@ -16,7 +23,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { getWatchSession, updateWatchSession } from "@/lib/watch-session";
 import { SafeRouteTrigger } from "@/components/ProtectedElements";
-
 
 interface VideoQuality {
   name: string;
@@ -31,7 +37,9 @@ export default function GoodShortWatchPage() {
   const [showEpisodeList, setShowEpisodeList] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hlsRef = useRef<Hls | null>(null);
-  const [selectedQuality, setSelectedQuality] = useState<VideoQuality | null>(null);
+  const [selectedQuality, setSelectedQuality] = useState<VideoQuality | null>(
+    null,
+  );
   const [hlsReady, setHlsReady] = useState(false);
 
   // params.episodeIndex is now a random token
@@ -50,7 +58,8 @@ export default function GoodShortWatchPage() {
   }, [session, params.episodeIndex, params.bookId, router]);
 
   // Fetch all episodes
-  const { data: episodeData, isLoading: episodesLoading } = useGoodShortEpisodes(params.bookId || "");
+  const { data: episodeData, isLoading: episodesLoading } =
+    useGoodShortEpisodes(params.bookId || "");
 
   const episodes = episodeData?.downloadList || [];
   const totalEpisodes = episodes.length;
@@ -62,18 +71,21 @@ export default function GoodShortWatchPage() {
   const qualities = useMemo(() => {
     if (!currentEpisode?.multiVideos) return [];
 
-    const available: VideoQuality[] = currentEpisode.multiVideos.map((v: any) => {
-      // Use local proxy to avoid CORS; the proxy rewrites segment URLs too
-      const decryptUrl = `/api/goodshort/stream-proxy?url=${encodeURIComponent(v.filePath)}`;
-      return {
-        name: v.type, // "720p", "540p", "1080p"
-        url: decryptUrl,
-      };
-    });
+    const available: VideoQuality[] = currentEpisode.multiVideos.map(
+      (v: any) => {
+        // Use local proxy to avoid CORS; the proxy rewrites segment URLs too
+        const decryptUrl = `/api/goodshort/stream-proxy?url=${encodeURIComponent(v.filePath)}`;
+        return {
+          name: v.type, // "720p", "540p", "1080p"
+          url: decryptUrl,
+        };
+      },
+    );
 
     // Sort highest to lowest
     available.sort((a, b) => {
-      const parseRes = (name: string) => parseInt(name.replace(/[^0-9]/g, "")) || 0;
+      const parseRes = (name: string) =>
+        parseInt(name.replace(/[^0-9]/g, "")) || 0;
       return parseRes(b.name) - parseRes(a.name);
     });
 
@@ -85,10 +97,13 @@ export default function GoodShortWatchPage() {
     if (qualities.length > 0) {
       let nextQuality = null;
       if (selectedQuality) {
-        nextQuality = qualities.find(q => q.name === selectedQuality.name);
+        nextQuality = qualities.find((q) => q.name === selectedQuality.name);
       }
       if (!nextQuality) {
-        nextQuality = qualities.find(q => q.name === "720p") || qualities.find(q => q.name === "1080p") || qualities[0];
+        nextQuality =
+          qualities.find((q) => q.name === "720p") ||
+          qualities.find((q) => q.name === "1080p") ||
+          qualities[0];
       }
       if (nextQuality && nextQuality.url !== selectedQuality?.url) {
         setSelectedQuality(nextQuality);
@@ -155,18 +170,23 @@ export default function GoodShortWatchPage() {
     };
   }, [selectedQuality?.url]);
 
-  const handleEpisodeChange = useCallback((index: number) => {
-    if (index < 0 || index >= totalEpisodes) return;
+  const handleEpisodeChange = useCallback(
+    (index: number) => {
+      if (index < 0 || index >= totalEpisodes) return;
 
-    setCurrentEpisodeIndex(index);
+      setCurrentEpisodeIndex(index);
 
-    const newToken = updateWatchSession(currentToken, { episodeIndex: index + 1 });
-    setCurrentToken(newToken);
-    const newUrl = `/watch/goodshort/${params.bookId}/${newToken}`;
-    window.history.pushState({ path: newUrl }, "", newUrl);
+      const newToken = updateWatchSession(currentToken, {
+        episodeIndex: index + 1,
+      });
+      setCurrentToken(newToken);
+      const newUrl = `/watch/goodshort/${params.bookId}/${newToken}`;
+      window.history.pushState({ path: newUrl }, "", newUrl);
 
-    setShowEpisodeList(false);
-  }, [totalEpisodes, params.bookId]);
+      setShowEpisodeList(false);
+    },
+    [totalEpisodes, params.bookId],
+  );
 
   const handleVideoEnded = useCallback(() => {
     if (currentEpisodeIndex < totalEpisodes - 1) {
@@ -179,8 +199,13 @@ export default function GoodShortWatchPage() {
     return (
       <main className="fixed inset-0 bg-black flex flex-col items-center justify-center p-4">
         <AlertCircle className="w-12 h-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold text-white mb-4">{t.watch.videoNotFound}</h2>
-        <button onClick={() => router.back()} className="text-primary hover:underline">
+        <h2 className="text-2xl font-bold text-white mb-4">
+          {t.watch.videoNotFound}
+        </h2>
+        <button
+          onClick={() => router.back()}
+          className="text-primary hover:underline"
+        >
           {t.watch.back}
         </button>
       </main>
@@ -198,7 +223,9 @@ export default function GoodShortWatchPage() {
             className="flex items-center gap-2 text-white/90 hover:text-white transition-colors p-2 -ml-2 rounded-full hover:bg-white/10"
           >
             <ChevronLeft className="w-6 h-6" />
-            <span className="text-primary font-bold hidden sm:inline shadow-black drop-shadow-md">SekaiDrama</span>
+            <span className="text-primary font-bold hidden sm:inline shadow-black drop-shadow-md">
+              Teman Layar x SekaiDrama
+            </span>
           </SafeRouteTrigger>
 
           <div className="text-center flex-1 px-4 min-w-0">
@@ -216,12 +243,17 @@ export default function GoodShortWatchPage() {
               <DropdownMenuTrigger asChild>
                 <button className="p-2 text-white/90 hover:text-white transition-colors rounded-full hover:bg-white/10 flex items-center gap-1">
                   <Settings className="w-6 h-6 drop-shadow-md" />
-                  <span className="text-xs font-bold drop-shadow-md hidden sm:inline">{selectedQuality?.name || "..."}</span>
+                  <span className="text-xs font-bold drop-shadow-md hidden sm:inline">
+                    {selectedQuality?.name || "..."}
+                  </span>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-black/90 border-white/10 text-white">
+              <DropdownMenuContent
+                align="end"
+                className="bg-black/90 border-white/10 text-white"
+              >
                 {qualities.map((q) => (
-                  <DropdownMenuItem 
+                  <DropdownMenuItem
                     key={q.name}
                     className={`cursor-pointer ${selectedQuality?.name === q.name ? "bg-white/20" : "hover:bg-white/10"}`}
                     onClick={() => setSelectedQuality(q)}
@@ -267,7 +299,9 @@ export default function GoodShortWatchPage() {
 
         {/* Navigation Controls */}
         <div className="absolute bottom-20 md:bottom-12 left-0 right-0 z-40 pointer-events-none flex justify-center pb-safe-area-bottom">
-          <div className={`flex items-center gap-2 md:gap-6 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 md:px-6 md:py-3 rounded-full border border-white/10 shadow-lg transition-all scale-90 md:scale-100 origin-bottom ${showEpisodeList ? 'opacity-0' : 'opacity-100'}`}>
+          <div
+            className={`flex items-center gap-2 md:gap-6 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 md:px-6 md:py-3 rounded-full border border-white/10 shadow-lg transition-all scale-90 md:scale-100 origin-bottom ${showEpisodeList ? "opacity-0" : "opacity-100"}`}
+          >
             <button
               onClick={() => handleEpisodeChange(currentEpisodeIndex - 1)}
               disabled={currentEpisodeIndex <= 0}
@@ -275,7 +309,7 @@ export default function GoodShortWatchPage() {
             >
               <ChevronLeft className="w-4 h-4 md:w-6 md:h-6" />
             </button>
-            
+
             <span className="text-white font-medium text-xs md:text-sm tabular-nums min-w-[60px] md:min-w-[80px] text-center">
               Ep {currentEpisodeIndex + 1} / {totalEpisodes}
             </span>
@@ -294,7 +328,7 @@ export default function GoodShortWatchPage() {
       {/* Episode List Sidebar */}
       {showEpisodeList && episodes.length > 0 && (
         <>
-          <div 
+          <div
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60]"
             onClick={() => setShowEpisodeList(false)}
           />
@@ -320,9 +354,10 @@ export default function GoodShortWatchPage() {
                   onClick={() => handleEpisodeChange(idx)}
                   className={`
                     aspect-square flex items-center justify-center rounded-lg text-sm font-medium transition-all
-                    ${idx === currentEpisodeIndex 
-                      ? "bg-primary text-white shadow-lg shadow-primary/20" 
-                      : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
+                    ${
+                      idx === currentEpisodeIndex
+                        ? "bg-primary text-white shadow-lg shadow-primary/20"
+                        : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
                     }
                   `}
                 >

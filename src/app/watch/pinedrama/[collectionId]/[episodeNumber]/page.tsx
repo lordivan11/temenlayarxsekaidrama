@@ -5,7 +5,13 @@ import { useParams, useRouter } from "next/navigation";
 import { usePineDramaDetail, usePineDramaEpisode } from "@/hooks/usePineDrama";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getTranslations } from "@/lib/i18n";
-import { ChevronLeft, ChevronRight, Loader2, List, AlertCircle } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  List,
+  AlertCircle,
+} from "lucide-react";
 import Link from "next/link";
 import { getWatchSession, updateWatchSession } from "@/lib/watch-session";
 import { SafeRouteTrigger } from "@/components/ProtectedElements";
@@ -25,7 +31,9 @@ export default function PineDramaWatchPage() {
   // params.episodeNumber is now a random token
   const [currentToken, setCurrentToken] = useState(params.episodeNumber || "");
   const session = getWatchSession(currentToken);
-  const [currentEpisode, setCurrentEpisode] = useState(session?.episodeNumber || 1);
+  const [currentEpisode, setCurrentEpisode] = useState(
+    session?.episodeNumber || 1,
+  );
 
   // Redirect if no valid session (direct URL access)
   useEffect(() => {
@@ -40,13 +48,17 @@ export default function PineDramaWatchPage() {
   const dramaTitle = detailData?.title || "Loading...";
 
   // Fetch current episode data
-  const { data: episodeData, isLoading: episodeLoading } = usePineDramaEpisode(collectionId, currentEpisode);
+  const { data: episodeData, isLoading: episodeLoading } = usePineDramaEpisode(
+    collectionId,
+    currentEpisode,
+  );
 
   // Determine video URL: best_url first, fallback to indo_hd_cdn_urls
-  const videoUrl = episodeData?.best_url
-    || episodeData?.main?.indo_hd_cdn_urls?.[0]
-    || episodeData?.main?.indo_cdn_urls?.[0]
-    || "";
+  const videoUrl =
+    episodeData?.best_url ||
+    episodeData?.main?.indo_hd_cdn_urls?.[0] ||
+    episodeData?.main?.indo_cdn_urls?.[0] ||
+    "";
 
   // Reset video state on episode change
   useEffect(() => {
@@ -93,18 +105,21 @@ export default function PineDramaWatchPage() {
     };
   }, [videoUrl]);
 
-  const handleEpisodeChange = useCallback((ep: number) => {
-    if (ep < 1 || ep > totalEpisodes) return;
+  const handleEpisodeChange = useCallback(
+    (ep: number) => {
+      if (ep < 1 || ep > totalEpisodes) return;
 
-    setCurrentEpisode(ep);
+      setCurrentEpisode(ep);
 
-    const newToken = updateWatchSession(currentToken, { episodeNumber: ep });
-    setCurrentToken(newToken);
-    const newUrl = `/watch/pinedrama/${collectionId}/${newToken}`;
-    window.history.pushState({ path: newUrl }, "", newUrl);
+      const newToken = updateWatchSession(currentToken, { episodeNumber: ep });
+      setCurrentToken(newToken);
+      const newUrl = `/watch/pinedrama/${collectionId}/${newToken}`;
+      window.history.pushState({ path: newUrl }, "", newUrl);
 
-    setShowEpisodeList(false);
-  }, [totalEpisodes, collectionId]);
+      setShowEpisodeList(false);
+    },
+    [totalEpisodes, collectionId],
+  );
 
   const handleVideoEnded = useCallback(() => {
     if (currentEpisode < totalEpisodes) {
@@ -117,8 +132,13 @@ export default function PineDramaWatchPage() {
     return (
       <main className="fixed inset-0 bg-black flex flex-col items-center justify-center p-4">
         <AlertCircle className="w-12 h-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold text-white mb-4">{t.watch.videoNotFound}</h2>
-        <button onClick={() => router.back()} className="text-primary hover:underline">
+        <h2 className="text-2xl font-bold text-white mb-4">
+          {t.watch.videoNotFound}
+        </h2>
+        <button
+          onClick={() => router.back()}
+          className="text-primary hover:underline"
+        >
           {t.watch.back}
         </button>
       </main>
@@ -136,7 +156,9 @@ export default function PineDramaWatchPage() {
             className="flex items-center gap-2 text-white/90 hover:text-white transition-colors p-2 -ml-2 rounded-full hover:bg-white/10"
           >
             <ChevronLeft className="w-6 h-6" />
-            <span className="text-primary font-bold hidden sm:inline shadow-black drop-shadow-md">SekaiDrama</span>
+            <span className="text-primary font-bold hidden sm:inline shadow-black drop-shadow-md">
+              Teman Layar x SekaiDrama
+            </span>
           </SafeRouteTrigger>
 
           <div className="text-center flex-1 px-4 min-w-0">
@@ -185,7 +207,9 @@ export default function PineDramaWatchPage() {
           {videoError && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/70 z-30">
               <AlertCircle className="w-12 h-12 text-destructive mb-4" />
-              <p className="text-white text-lg mb-4">{t.watch.loadVideoFailed}</p>
+              <p className="text-white text-lg mb-4">
+                {t.watch.loadVideoFailed}
+              </p>
               <button
                 onClick={() => {
                   setVideoError(false);
@@ -205,7 +229,9 @@ export default function PineDramaWatchPage() {
 
         {/* Navigation Controls */}
         <div className="absolute bottom-20 md:bottom-12 left-0 right-0 z-40 pointer-events-none flex justify-center pb-safe-area-bottom">
-          <div className={`flex items-center gap-2 md:gap-6 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 md:px-6 md:py-3 rounded-full border border-white/10 shadow-lg transition-all scale-90 md:scale-100 origin-bottom ${showEpisodeList ? 'opacity-0' : 'opacity-100'}`}>
+          <div
+            className={`flex items-center gap-2 md:gap-6 pointer-events-auto bg-black/60 backdrop-blur-md px-3 py-1.5 md:px-6 md:py-3 rounded-full border border-white/10 shadow-lg transition-all scale-90 md:scale-100 origin-bottom ${showEpisodeList ? "opacity-0" : "opacity-100"}`}
+          >
             <button
               onClick={() => handleEpisodeChange(currentEpisode - 1)}
               disabled={currentEpisode <= 1}
@@ -213,7 +239,7 @@ export default function PineDramaWatchPage() {
             >
               <ChevronLeft className="w-4 h-4 md:w-6 md:h-6" />
             </button>
-            
+
             <span className="text-white font-medium text-xs md:text-sm tabular-nums min-w-[60px] md:min-w-[80px] text-center">
               Ep {currentEpisode} / {totalEpisodes}
             </span>
@@ -232,7 +258,7 @@ export default function PineDramaWatchPage() {
       {/* Episode List Sidebar */}
       {showEpisodeList && totalEpisodes > 0 && (
         <>
-          <div 
+          <div
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60]"
             onClick={() => setShowEpisodeList(false)}
           />
@@ -252,21 +278,24 @@ export default function PineDramaWatchPage() {
               </button>
             </div>
             <div className="p-3 grid grid-cols-5 gap-2">
-              {Array.from({ length: totalEpisodes }, (_, i) => i + 1).map((ep) => (
-                <button
-                  key={ep}
-                  onClick={() => handleEpisodeChange(ep)}
-                  className={`
+              {Array.from({ length: totalEpisodes }, (_, i) => i + 1).map(
+                (ep) => (
+                  <button
+                    key={ep}
+                    onClick={() => handleEpisodeChange(ep)}
+                    className={`
                     aspect-square flex items-center justify-center rounded-lg text-sm font-medium transition-all
-                    ${ep === currentEpisode 
-                      ? "bg-primary text-white shadow-lg shadow-primary/20" 
-                      : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
+                    ${
+                      ep === currentEpisode
+                        ? "bg-primary text-white shadow-lg shadow-primary/20"
+                        : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
                     }
                   `}
-                >
-                  {ep}
-                </button>
-              ))}
+                  >
+                    {ep}
+                  </button>
+                ),
+              )}
             </div>
           </div>
         </>
