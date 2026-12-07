@@ -205,7 +205,7 @@ export function Header() {
               <Play className="w-4 h-4 sm:w-5 sm:h-5 text-white fill-white" />
             </div>
             <span className="font-display font-bold text-base sm:text-xl gradient-text truncate">
-              Teman Layar x SekaiDrama
+              TemanLayarXSekaiDrama
             </span>
           </Link>
 
