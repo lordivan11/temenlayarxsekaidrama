@@ -35,7 +35,7 @@ export function Footer() {
               </li>
           </ul> */}
 
-          <p className="text-sm text-muted-foreground text-center">
+          {/* <p className="text-sm text-muted-foreground text-center">
             {t.footer.apiUsed}{" "}
             <a 
                   href="https://api.sansekai.my.id" 
@@ -46,7 +46,7 @@ export function Footer() {
                   SΛNSΞKΛI API
                   <ExternalLink className="w-3 h-3" />
                 </a>
-          </p>
+          </p> */}
 
           {/* Copyright */}
           <p className="text-xs text-muted-foreground/80 text-center font-medium">
