@@ -38,66 +38,100 @@ export function Header() {
   const normalizedQuery = debouncedQuery.trim().replace(/\s+/g, " ");
 
   // Platform context
-  const { isPineDrama, isDramaBox, isReelShort, isShortMax, isNetShort, isMelolo, isFreeReels, isDramaNova, isGoodShort, isFlickReels, platformInfo, platforms, setPlatform } = usePlatform();
+  const {
+    isPineDrama,
+    isDramaBox,
+    isReelShort,
+    isShortMax,
+    isNetShort,
+    isMelolo,
+    isFreeReels,
+    isDramaNova,
+    isGoodShort,
+    isFlickReels,
+    platformInfo,
+    platforms,
+    setPlatform,
+  } = usePlatform();
   const { displayLanguage } = useLanguage();
   const t = getTranslations(displayLanguage);
 
   // Search based on platform
-  const { data: dramaBoxResults, isLoading: isSearchingDramaBox, isError: isErrorDramaBox } = useSearchDramas(
-    isDramaBox ? normalizedQuery : ""
-  );
-  const { data: reelShortResults, isLoading: isSearchingReelShort, isError: isErrorReelShort } = useReelShortSearch(
-    isReelShort ? normalizedQuery : ""
-  );
-  const { data: netShortResults, isLoading: isSearchingNetShort, isError: isErrorNetShort } = useNetShortSearch(
-    isNetShort ? normalizedQuery : ""
-  );
-  const { data: shortMaxResults, isLoading: isSearchingShortMax, isError: isErrorShortMax } = useShortMaxSearch(
-    isShortMax ? normalizedQuery : ""
-  );
-  const { data: meloloResults, isLoading: isSearchingMelolo, isError: isErrorMelolo } = useMeloloSearch(
-    isMelolo ? normalizedQuery : ""
-  );
+  const {
+    data: dramaBoxResults,
+    isLoading: isSearchingDramaBox,
+    isError: isErrorDramaBox,
+  } = useSearchDramas(isDramaBox ? normalizedQuery : "");
+  const {
+    data: reelShortResults,
+    isLoading: isSearchingReelShort,
+    isError: isErrorReelShort,
+  } = useReelShortSearch(isReelShort ? normalizedQuery : "");
+  const {
+    data: netShortResults,
+    isLoading: isSearchingNetShort,
+    isError: isErrorNetShort,
+  } = useNetShortSearch(isNetShort ? normalizedQuery : "");
+  const {
+    data: shortMaxResults,
+    isLoading: isSearchingShortMax,
+    isError: isErrorShortMax,
+  } = useShortMaxSearch(isShortMax ? normalizedQuery : "");
+  const {
+    data: meloloResults,
+    isLoading: isSearchingMelolo,
+    isError: isErrorMelolo,
+  } = useMeloloSearch(isMelolo ? normalizedQuery : "");
 
-  const { data: freeReelsResults, isLoading: isSearchingFreeReels, isError: isErrorFreeReels } = useFreeReelsSearch(
-    isFreeReels ? normalizedQuery : ""
-  );
+  const {
+    data: freeReelsResults,
+    isLoading: isSearchingFreeReels,
+    isError: isErrorFreeReels,
+  } = useFreeReelsSearch(isFreeReels ? normalizedQuery : "");
 
-  const { data: dramaNovaResults, isLoading: isSearchingDramaNova, isError: isErrorDramaNova } = useDramaNovaSearch(
-    isDramaNova ? normalizedQuery : ""
-  );
+  const {
+    data: dramaNovaResults,
+    isLoading: isSearchingDramaNova,
+    isError: isErrorDramaNova,
+  } = useDramaNovaSearch(isDramaNova ? normalizedQuery : "");
 
-  const { data: goodShortResults, isLoading: isSearchingGoodShort, isError: isErrorGoodShort } = useGoodShortSearch(
-    isGoodShort ? normalizedQuery : ""
-  );
+  const {
+    data: goodShortResults,
+    isLoading: isSearchingGoodShort,
+    isError: isErrorGoodShort,
+  } = useGoodShortSearch(isGoodShort ? normalizedQuery : "");
 
-  const { data: pineDramaResults, isLoading: isSearchingPineDrama, isError: isErrorPineDrama } = usePineDramaSearch(
-    isPineDrama ? normalizedQuery : ""
-  );
+  const {
+    data: pineDramaResults,
+    isLoading: isSearchingPineDrama,
+    isError: isErrorPineDrama,
+  } = usePineDramaSearch(isPineDrama ? normalizedQuery : "");
 
-  const { data: flickReelsResults, isLoading: isSearchingFlickReels, isError: isErrorFlickReels } = useFlickReelsSearch(
-    isFlickReels ? normalizedQuery : ""
-  );
+  const {
+    data: flickReelsResults,
+    isLoading: isSearchingFlickReels,
+    isError: isErrorFlickReels,
+  } = useFlickReelsSearch(isFlickReels ? normalizedQuery : "");
 
   const isSearching = isPineDrama
     ? isSearchingPineDrama
-    : isDramaBox 
-      ? isSearchingDramaBox 
-      : isReelShort 
-        ? isSearchingReelShort 
+    : isDramaBox
+      ? isSearchingDramaBox
+      : isReelShort
+        ? isSearchingReelShort
         : isShortMax
           ? isSearchingShortMax
-          : isNetShort 
+          : isNetShort
             ? isSearchingNetShort
-              : isMelolo
-                ? isSearchingMelolo
-                : isFreeReels
-                  ? isSearchingFreeReels
-                  : isDramaNova
-                    ? isSearchingDramaNova
-                    : isGoodShort
-                      ? isSearchingGoodShort
-                      : isSearchingFlickReels;
+            : isMelolo
+              ? isSearchingMelolo
+              : isFreeReels
+                ? isSearchingFreeReels
+                : isDramaNova
+                  ? isSearchingDramaNova
+                  : isGoodShort
+                    ? isSearchingGoodShort
+                    : isSearchingFlickReels;
 
   const isSearchError = isPineDrama
     ? isErrorPineDrama
@@ -122,10 +156,10 @@ export function Header() {
   // Search results processing
   const searchResults = isPineDrama
     ? pineDramaResults
-    : isDramaBox 
-      ? dramaBoxResults 
-      : isReelShort 
-        ? reelShortResults?.data 
+    : isDramaBox
+      ? dramaBoxResults
+      : isReelShort
+        ? reelShortResults?.data
         : isShortMax
           ? shortMaxResults?.data
           : isNetShort
@@ -133,14 +167,16 @@ export function Header() {
             : isMelolo
               ? (
                   meloloResults?.data?.books ||
-                  meloloResults?.data?.search_data?.flatMap((item: any) => item.books || []) ||
+                  meloloResults?.data?.search_data?.flatMap(
+                    (item: any) => item.books || [],
+                  ) ||
                   []
                 ).filter((book: any) => book.thumb_url && book.thumb_url !== "")
               : isFreeReels
                 ? freeReelsResults
                 : isDramaNova
                   ? dramaNovaResults
-                   : isGoodShort
+                  : isGoodShort
                     ? goodShortResults
                     : isFlickReels
                       ? flickReelsResults?.data
@@ -161,12 +197,15 @@ export function Header() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group min-w-0">
+          <Link
+            href="/"
+            className="flex items-center gap-1.5 sm:gap-2 group min-w-0"
+          >
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
               <Play className="w-4 h-4 sm:w-5 sm:h-5 text-white fill-white" />
             </div>
             <span className="font-display font-bold text-base sm:text-xl gradient-text truncate">
-              SekaiDrama
+              Teman Layar x SekaiDrama
             </span>
           </Link>
 
@@ -263,9 +302,16 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{drama.bookName}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {drama.bookName}
+                          </ProtectedHeading>
                           {drama.protagonist && (
-                            <p className="text-sm text-muted-foreground mt-1 truncate">{drama.protagonist}</p>
+                            <p className="text-sm text-muted-foreground mt-1 truncate">
+                              {drama.protagonist}
+                            </p>
                           )}
                           <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                             {drama.introduction}
@@ -273,7 +319,10 @@ export function Header() {
                           {drama.tagNames && (
                             <div className="flex flex-wrap gap-1.5 mt-2">
                               {drama.tagNames.slice(0, 3).map((tag: string) => (
-                                <span key={tag} className="tag-pill text-[10px]">
+                                <span
+                                  key={tag}
+                                  className="tag-pill text-[10px]"
+                                >
                                   {tag}
                                 </span>
                               ))}
@@ -302,24 +351,35 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{book.book_title}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {book.book_title}
+                          </ProtectedHeading>
                           <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                             {book.special_desc}
                           </p>
                           {book.theme && (
                             <div className="flex flex-wrap gap-1.5 mt-2">
-                              {book.theme.slice(0, 3).map((tag: string, idx: number) => (
-                                <span key={idx} className="tag-pill text-[10px]">
-                                  {tag}
-                                </span>
-                              ))}
+                              {book.theme
+                                .slice(0, 3)
+                                .map((tag: string, idx: number) => (
+                                  <span
+                                    key={idx}
+                                    className="tag-pill text-[10px]"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
                             </div>
                           )}
                           {book.book_mark?.text && (
                             <span
                               className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold"
                               style={{
-                                backgroundColor: book.book_mark.color || "#E52E2E",
+                                backgroundColor:
+                                  book.book_mark.color || "#E52E2E",
                                 color: book.book_mark.text_color || "#FFFFFF",
                               }}
                             >
@@ -349,7 +409,12 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{drama.title}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {drama.title}
+                          </ProtectedHeading>
                           {drama.description && (
                             <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                               {drama.description}
@@ -357,11 +422,16 @@ export function Header() {
                           )}
                           {drama.labels && drama.labels.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 mt-2">
-                              {drama.labels.slice(0, 3).map((tag: string, idx: number) => (
-                                <span key={idx} className="tag-pill text-[10px]">
-                                  {tag}
-                                </span>
-                              ))}
+                              {drama.labels
+                                .slice(0, 3)
+                                .map((tag: string, idx: number) => (
+                                  <span
+                                    key={idx}
+                                    className="tag-pill text-[10px]"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
                             </div>
                           )}
                           {drama.heatScore && (
@@ -392,14 +462,24 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{drama.title}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {drama.title}
+                          </ProtectedHeading>
                           {drama.genre && drama.genre.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 mt-2">
-                              {drama.genre.slice(0, 3).map((tag: string, idx: number) => (
-                                <span key={idx} className="tag-pill text-[10px]">
-                                  {tag}
-                                </span>
-                              ))}
+                              {drama.genre
+                                .slice(0, 3)
+                                .map((tag: string, idx: number) => (
+                                  <span
+                                    key={idx}
+                                    className="tag-pill text-[10px]"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
                             </div>
                           )}
                         </div>
@@ -428,22 +508,29 @@ export function Header() {
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center bg-muted">
-                              <span className="text-xs text-muted-foreground">No Img</span>
+                              <span className="text-xs text-muted-foreground">
+                                No Img
+                              </span>
                             </div>
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{book.book_name}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {book.book_name}
+                          </ProtectedHeading>
                           {book.abstract && (
                             <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                               {book.abstract}
                             </p>
                           )}
-                          {(book.tags?.length || book.stat_infos?.length) ? (
+                          {book.tags?.length || book.stat_infos?.length ? (
                             <div className="flex flex-wrap gap-1.5 mt-2">
-                               <span className="tag-pill text-[10px]">
-                                  {book.tags?.[0] || book.stat_infos?.[0]}
-                               </span>
+                              <span className="tag-pill text-[10px]">
+                                {book.tags?.[0] || book.stat_infos?.[0]}
+                              </span>
                             </div>
                           ) : null}
                         </div>
@@ -452,8 +539,6 @@ export function Header() {
                     ))}
                   </div>
                 )}
-
-
 
                 {/* FreeReels Results */}
                 {isFreeReels && searchResults && searchResults.length > 0 && (
@@ -471,21 +556,32 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{book.title}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {book.title}
+                          </ProtectedHeading>
                           {book.desc && (
                             <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                               {book.desc}
                             </p>
                           )}
-                          {book.content_tags && book.content_tags.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 mt-2">
-                              {book.content_tags.slice(0, 3).map((tag: string, idx: number) => (
-                                <span key={idx} className="tag-pill text-[10px]">
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          )}
+                          {book.content_tags &&
+                            book.content_tags.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 mt-2">
+                                {book.content_tags
+                                  .slice(0, 3)
+                                  .map((tag: string, idx: number) => (
+                                    <span
+                                      key={idx}
+                                      className="tag-pill text-[10px]"
+                                    >
+                                      {tag}
+                                    </span>
+                                  ))}
+                              </div>
+                            )}
                         </div>
                         <DecoyShield seed={book.title} />
                       </SafeRouteTrigger>
@@ -509,21 +605,32 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{drama.title}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {drama.title}
+                          </ProtectedHeading>
                           {drama.description && (
                             <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                               {drama.description}
                             </p>
                           )}
-                          {drama.categoryNames && drama.categoryNames.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 mt-2">
-                              {drama.categoryNames.slice(0, 3).map((tag: string, idx: number) => (
-                                <span key={idx} className="tag-pill text-[10px]">
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          )}
+                          {drama.categoryNames &&
+                            drama.categoryNames.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 mt-2">
+                                {drama.categoryNames
+                                  .slice(0, 3)
+                                  .map((tag: string, idx: number) => (
+                                    <span
+                                      key={idx}
+                                      className="tag-pill text-[10px]"
+                                    >
+                                      {tag}
+                                    </span>
+                                  ))}
+                              </div>
+                            )}
                         </div>
                         <DecoyShield seed={drama.title} />
                       </SafeRouteTrigger>
@@ -547,7 +654,12 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{book.bookName}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {book.bookName}
+                          </ProtectedHeading>
                           {book.introduction && (
                             <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                               {book.introduction}
@@ -555,11 +667,16 @@ export function Header() {
                           )}
                           {book.labels && book.labels.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 mt-2">
-                              {book.labels.slice(0, 3).map((tag: string, idx: number) => (
-                                <span key={idx} className="tag-pill text-[10px]">
-                                  {tag}
-                                </span>
-                              ))}
+                              {book.labels
+                                .slice(0, 3)
+                                .map((tag: string, idx: number) => (
+                                  <span
+                                    key={idx}
+                                    className="tag-pill text-[10px]"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
                             </div>
                           )}
                           {book.viewCountDisplay && (
@@ -590,7 +707,12 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{drama.title}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {drama.title}
+                          </ProtectedHeading>
                           {drama.description && (
                             <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                               {drama.description}
@@ -598,11 +720,16 @@ export function Header() {
                           )}
                           {drama.tags && drama.tags.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 mt-2">
-                              {drama.tags.slice(0, 3).map((tag: string, idx: number) => (
-                                <span key={idx} className="tag-pill text-[10px]">
-                                  {tag.replace(/<\/?em>/g, "")}
-                                </span>
-                              ))}
+                              {drama.tags
+                                .slice(0, 3)
+                                .map((tag: string, idx: number) => (
+                                  <span
+                                    key={idx}
+                                    className="tag-pill text-[10px]"
+                                  >
+                                    {tag.replace(/<\/?em>/g, "")}
+                                  </span>
+                                ))}
                             </div>
                           )}
                         </div>
@@ -628,7 +755,12 @@ export function Header() {
                           className="w-16 h-24 rounded-xl flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <ProtectedHeading level={3} className="font-display font-semibold text-foreground truncate">{drama.title}</ProtectedHeading>
+                          <ProtectedHeading
+                            level={3}
+                            className="font-display font-semibold text-foreground truncate"
+                          >
+                            {drama.title}
+                          </ProtectedHeading>
                           {drama.description && (
                             <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
                               {drama.description}
@@ -636,11 +768,16 @@ export function Header() {
                           )}
                           {drama.tags && drama.tags.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 mt-2">
-                              {drama.tags.slice(0, 3).map((tag: string, idx: number) => (
-                                <span key={idx} className="tag-pill text-[10px]">
-                                  {tag}
-                                </span>
-                              ))}
+                              {drama.tags
+                                .slice(0, 3)
+                                .map((tag: string, idx: number) => (
+                                  <span
+                                    key={idx}
+                                    className="tag-pill text-[10px]"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
                             </div>
                           )}
                         </div>
@@ -652,39 +789,57 @@ export function Header() {
 
                 {!isSearching && isSearchError && normalizedQuery && (
                   <div className="text-center py-12">
-                    <p className="text-muted-foreground">{t.header.searchError(normalizedQuery, platformInfo.name)}</p>
+                    <p className="text-muted-foreground">
+                      {t.header.searchError(normalizedQuery, platformInfo.name)}
+                    </p>
                   </div>
                 )}
 
-                {!isSearching && !isSearchError && searchResults && searchResults.length === 0 && normalizedQuery && (
-                  <div className="text-center py-12">
-                    <p className="text-muted-foreground">{t.header.searchEmpty(normalizedQuery, platformInfo.name)}</p>
-                  </div>
-                )}
+                {!isSearching &&
+                  !isSearchError &&
+                  searchResults &&
+                  searchResults.length === 0 &&
+                  normalizedQuery && (
+                    <div className="text-center py-12">
+                      <p className="text-muted-foreground">
+                        {t.header.searchEmpty(
+                          normalizedQuery,
+                          platformInfo.name,
+                        )}
+                      </p>
+                    </div>
+                  )}
 
                 {!normalizedQuery && (
                   <div className="text-center py-12">
                     <Search className="w-12 h-12 text-muted-foreground/50 mx-auto mb-4" />
-                    <p className="text-muted-foreground">{t.header.searchPrompt(platformInfo.name)}</p>
+                    <p className="text-muted-foreground">
+                      {t.header.searchPrompt(platformInfo.name)}
+                    </p>
                   </div>
                 )}
               </div>
             </div>
           </div>,
-          document.body
+          document.body,
         )}
       {/* Platform Selector Modal (Portal) */}
       {platformModalOpen &&
         typeof document !== "undefined" &&
         createPortal(
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4" onClick={() => setPlatformModalOpen(false)}>
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
+            onClick={() => setPlatformModalOpen(false)}
+          >
             <div
               className="bg-card rounded-2xl shadow-2xl border border-border w-full max-w-lg max-h-[80vh] overflow-y-auto animate-fade-up"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between p-4 border-b border-border sticky top-0 bg-card rounded-t-2xl z-10">
-                <h2 className="font-display font-bold text-lg text-foreground">{t.header.selectPlatform}</h2>
+                <h2 className="font-display font-bold text-lg text-foreground">
+                  {t.header.selectPlatform}
+                </h2>
                 <button
                   onClick={() => setPlatformModalOpen(false)}
                   className="p-2 rounded-xl hover:bg-muted/50 transition-colors"
@@ -705,9 +860,10 @@ export function Header() {
                       }}
                       className={`
                         flex flex-col items-center gap-2 p-3 rounded-xl transition-all
-                        ${platformInfo.id === platform.id
-                          ? "bg-primary/15 ring-2 ring-primary shadow-md"
-                          : "hover:bg-muted/50"
+                        ${
+                          platformInfo.id === platform.id
+                            ? "bg-primary/15 ring-2 ring-primary shadow-md"
+                            : "hover:bg-muted/50"
                         }
                       `}
                     >
@@ -720,9 +876,13 @@ export function Header() {
                           sizes="48px"
                         />
                       </div>
-                      <span className={`text-xs font-medium text-center leading-tight line-clamp-1 ${
-                        platformInfo.id === platform.id ? "text-primary" : "text-muted-foreground"
-                      }`}>
+                      <span
+                        className={`text-xs font-medium text-center leading-tight line-clamp-1 ${
+                          platformInfo.id === platform.id
+                            ? "text-primary"
+                            : "text-muted-foreground"
+                        }`}
+                      >
                         {platform.name}
                       </span>
                     </button>
@@ -732,7 +892,9 @@ export function Header() {
 
               {/* Footer — current platform */}
               <div className="p-4 border-t border-border flex items-center justify-between">
-                <span className="text-xs text-muted-foreground">{t.header.platformsAvailable(platforms.length)}</span>
+                <span className="text-xs text-muted-foreground">
+                  {t.header.platformsAvailable(platforms.length)}
+                </span>
                 <div className="flex items-center gap-2">
                   <div className="relative w-5 h-5 rounded-md overflow-hidden">
                     <Image
@@ -743,12 +905,14 @@ export function Header() {
                       sizes="20px"
                     />
                   </div>
-                  <span className="text-sm font-medium text-foreground">{platformInfo.name}</span>
+                  <span className="text-sm font-medium text-foreground">
+                    {platformInfo.name}
+                  </span>
                 </div>
               </div>
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </header>
   );
